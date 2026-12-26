@@ -1,0 +1,156 @@
+{
+  "city": "Chennai",
+  "source": "GoodReturns Chennai retail rates",
+  "sourceUrl": "https://www.goodreturns.in/gold-rates/chennai.html",
+  "updatedAt": "2026-12-25T05:24:29.786Z",
+  "rateDate": "25 December 2026",
+  "istDate": "2026-12-25",
+  "unitNote": "Indicative metal rates, exclusive of GST and making charges.",
+  "gold": {
+    "k24": 12726,
+    "k22": 11665,
+    "k18": 9545,
+    "k24Change": 28,
+    "k22Change": 25,
+    "history": [
+      {
+        "date": "Dec 25, 2026",
+        "gold24": 12726,
+        "gold22": 11665,
+        "gold24Change": 28,
+        "gold22Change": 25
+      },
+      {
+        "date": "Dec 24, 2026",
+        "gold24": 12698,
+        "gold22": 11640,
+        "gold24Change": 87,
+        "gold22Change": 80
+      },
+      {
+        "date": "Dec 23, 2026",
+        "gold24": 12611,
+        "gold22": 11560,
+        "gold24Change": 22,
+        "gold22Change": 20
+      },
+      {
+        "date": "Dec 22, 2026",
+        "gold24": 12589,
+        "gold22": 11540,
+        "gold24Change": -158,
+        "gold22Change": -105
+      },
+      {
+        "date": "Dec 21, 2026",
+        "gold24": 12747,
+        "gold22": 11645,
+        "gold24Change": -1,
+        "gold22Change": -40
+      },
+      {
+        "date": "Dec 20, 2026",
+        "gold24": 12748,
+        "gold22": 11685,
+        "gold24Change": 0,
+        "gold22Change": 0
+      },
+      {
+        "date": "Dec 19, 2026",
+        "gold24": 12748,
+        "gold22": 11685,
+        "gold24Change": 11,
+        "gold22Change": 10
+      },
+      {
+        "date": "Dec 18, 2026",
+        "gold24": 12737,
+        "gold22": 11675,
+        "gold24Change": -27,
+        "gold22Change": -25
+      },
+      {
+        "date": "Dec 17, 2026",
+        "gold24": 12764,
+        "gold22": 11700,
+        "gold24Change": -11,
+        "gold22Change": -10
+      },
+      {
+        "date": "Dec 16, 2026",
+        "gold24": 12775,
+        "gold22": 11710,
+        "gold24Change": -16,
+        "gold22Change": -15
+      }
+    ]
+  },
+  "silver": {
+    "gram": 165,
+    "kg": 165000,
+    "kgChange": 5000,
+    "history": [
+      {
+        "date": "Dec 25, 2026",
+        "silverKg": 165000,
+        "silverKgChange": 5000
+      },
+      {
+        "date": "Dec 24, 2026",
+        "silverKg": 160000,
+        "silverKgChange": 0
+      },
+      {
+        "date": "Dec 23, 2026",
+        "silverKg": 160000,
+        "silverKgChange": 0
+      },
+      {
+        "date": "Dec 22, 2026",
+        "silverKg": 160000,
+        "silverKgChange": -5000
+      },
+      {
+        "date": "Dec 21, 2026",
+        "silverKg": 165000,
+        "silverKgChange": 0
+      },
+      {
+        "date": "Dec 20, 2026",
+        "silverKg": 165000,
+        "silverKgChange": 0
+      },
+      {
+        "date": "Dec 19, 2026",
+        "silverKg": 165000,
+        "silverKgChange": 0
+      },
+      {
+        "date": "Dec 18, 2026",
+        "silverKg": 165000,
+        "silverKgChange": 0
+      },
+      {
+        "date": "Dec 17, 2026",
+        "silverKg": 165000,
+        "silverKgChange": 0
+      },
+      {
+        "date": "Dec 16, 2026",
+        "silverKg": 165000,
+        "silverKgChange": 0
+      }
+    ]
+  },
+  "ibja": {
+    "date": "2026-12-24",
+    "session": "PM",
+    "gold24": 12545.2,
+    "gold22": 11491.4,
+    "gold18": 9408.9,
+    "silverGram": 147.8,
+    "silverKg": 147800,
+    "attribution": "Rates as published by the India Bullion and Jewellers Association (ibjarates.com), without GST and making charges."
+  },
+  "stale": false
+}

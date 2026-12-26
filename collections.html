@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Collections | Sparkle Jewellery</title>
+    <link rel="icon" href="public/brand/mark-dark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css?v=cinema48" />
+  </head>
+  <body data-page="collections">
+    <header class="site-header">
+      <div class="header-row">
+        <div class="header-start">
+          <button class="menu-btn" type="button" aria-expanded="false" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <span data-menu-label>Menu</span>
+          </button>
+          <span class="header-rule" aria-hidden="true"></span>
+          <button class="search-btn" type="button" data-open-search aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+            <span>Search</span>
+          </button>
+        </div>
+        <nav class="nav-shell" aria-label="Primary" aria-hidden="true">
+          <button class="nav-backdrop" type="button" tabindex="-1" aria-label="Close menu"></button>
+          <div class="nav-drawer">
+            <button class="nav-close" type="button" data-close-menu>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              <span>Close</span>
+            </button>
+            <div class="nav">
+              <a href="index.html" data-page="home">Home</a>
+              <a href="collections.html" data-page="collections">Collections</a>
+              <a href="about.html" data-page="about">About</a>
+              <a href="personalization.html" data-page="personalization">Personalization</a>
+              <a href="blog.html" data-page="blog">Journal</a>
+              <a href="rates.html" data-page="rates">Rates</a>
+              <a href="contact.html" data-page="contact">Contact</a>
+            </div>
+          </div>
+        </nav>
+        <a class="brand" href="index.html">
+          <img class="brand-light" src="public/brand/wordmark-light.png" alt="" />
+          <img class="brand-dark" src="public/brand/wordmark-dark.png" alt="Sparkle Jewellery" />
+        </a>
+        <div class="header-actions">
+          <a class="icon-btn" href="contact.html" aria-label="Appointments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c1.4-3 4-4.5 6.5-4.5S17.1 16 18.5 19"/></svg></a>
+          <button class="icon-btn" type="button" data-open-bag aria-label="Enquiry bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><span class="bag-count" data-bag-count>0</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="page-hero">
+        <p class="eyebrow">The studio edit</p>
+        <h1>Collections</h1>
+        <p>Diamond polki, necklaces, bangles, studs, antique gold, bridal, and partywear. Every quote follows the day’s gold and silver rate.</p>
+      </section>
+
+      <div class="filters">
+        <button class="active" type="button" data-filter="all">All</button>
+        <button type="button" data-filter="polki">Polki</button>
+        <button type="button" data-filter="necklace">Necklaces</button>
+        <button type="button" data-filter="bangle">Bangles</button>
+        <button type="button" data-filter="studs">Studs & Sets</button>
+        <button type="button" data-filter="antique">Antique Gold</button>
+        <button type="button" data-filter="bridal">Bridal</button>
+        <button type="button" data-filter="party">Partywear</button>
+      </div>
+
+      <section class="product-grid" style="padding-bottom: 88px">
+        <article class="product-card" data-category="antique" id="antique">
+          <a class="product-link" href="product.html?id=emerald-pendant">
+            <img src="public/images/edit/post-pendant.jpg" alt="Emerald pearl pendant" />
+            <h3>Emerald Pearl Pendant</h3>
+            <p class="price">Price on request</p>
+          </a>
+          <div class="card-actions">
+            <button type="button" data-add="emerald-pendant">Add to cart</button>
+            <a href="product.html?id=emerald-pendant">View details</a>
+          </div>
+        </article>
+        <article class="product-card" data-category="necklace" id="necklace">
+          <a class="product-link" href="product.html?id=heart-necklace">
+            <img src="public/images/edit/post-necklace.jpg" alt="Heart diamond necklace" />
+            <h3>Heart Drop Necklace</h3>
+            <p class="price">Price on request</p>
+          </a>
+          <div class="card-actions">
+            <button type="button" data-add="heart-necklace">Add to cart</button>
+            <a href="product.html?id=heart-necklace">View details</a>
+          </div>
+        </article>
+        <article class="product-card" data-category="necklace">
+          <a class="product-link" href="product.html?id=diamond-necklace">
+            <img src="public/images/edit/necklace-story.jpg" alt="Diamond necklace with pendant" />
+            <h3>Radiant Drop Necklace</h3>
+            <p class="price">Price on request</p>
+          </a>
+          <div class="card-actions">
+            <button type="button" data-add="diamond-necklace">Add to cart</button>
+            <a href="product.html?id=diamond-necklace">View details</a>
+          </div>
+        </article>
+        <article class="product-card" data-category="bangle" id="bangle">
+          <a class="product-link" href="product.html?id=diamond-bangles">
+            <img src="public/images/edit/post-bangle.jpg" alt="Diamond bangles" />
+            <h3>Diamond Bangles</h3>
+            <p class="price">Price on request</p>
+          </a>
+          <div class="card-actions">
+            <button type="button" data-add="diamond-bangles">Add to cart</button>
+            <a href="product.html?id=diamond-bangles">View details</a>
+          </div>
+        </article>
+        <article class="product-card" data-category="bangle">
+          <a class="product-link" href="product.html?id=marquise-bangle">
+            <img src="public/images/edit/gold-detail.jpg" alt="Marquise gold bangle" />
+            <h3>Marquise Gold Bangle</h3>
+            <p class="price">Price on request</p>
+          </a>
+          <div class="card-actions">
+            <button type="button" data-add="marquise-bangle">Add to cart</button>
+            <a href="product.html?id=marquise-bangle">View details</a>
+          </div>
+        </article>
+        <article class="product-card" data-category="bridal" id="bridal">
+          <a class="product-link" href="product.html?id=ruby-bangles">
+            <img src="public/images/edit/post-bangle-3.jpg" alt="Ruby bridal bangles" />
+            <h3>Ruby Bridal Bangles</h3>
+            <p class="price">Price on request</p>
+          </a>
+          <div class="card-actions">
+            <button type="button" data-add="ruby-bangles">Add to cart</button>
+            <a href="product.html?id=ruby-bangles">View details</a>
+          </div>
+        </article>
+        <article class="product-card" data-category="polki" id="polki">
+          <a class="product-link" href="product.html?id=emerald-ring">
+            <img src="public/images/edit/gold-piece-green.jpg" alt="Emerald cut ring" />
+            <h3>Emerald Cut Ring</h3>
+            <p class="price">Price on request</p>
+          </a>
+          <div class="card-actions">
+            <button type="button" data-add="emerald-ring">Add to cart</button>
+            <a href="product.html?id=emerald-ring">View details</a>
+          </div>
+        </article>
+        <article class="product-card" data-category="party">
+          <a class="product-link" href="product.html?id=floral-set">
+            <img src="public/images/edit/post-ring.jpg" alt="Floral diamond set" />
+            <h3>Floral Diamond Set</h3>
+            <p class="price">Price on request</p>
+          </a>
+          <div class="card-actions">
+            <button type="button" data-add="floral-set">Add to cart</button>
+            <a href="product.html?id=floral-set">View details</a>
+          </div>
+        </article>
+        <article class="product-card" data-category="bangle">
+          <a class="product-link" href="product.html?id=circle-bracelet">
+            <img src="public/images/edit/post-bangle-2.jpg" alt="Circle link bracelet" />
+            <h3>Circle Link Bracelet</h3>
+            <p class="price">Price on request</p>
+          </a>
+          <div class="card-actions">
+            <button type="button" data-add="circle-bracelet">Add to cart</button>
+            <a href="product.html?id=circle-bracelet">View details</a>
+          </div>
+        </article>
+        <article class="product-card" data-category="studs" id="studs">
+          <a class="product-link" href="product.html?id=temple-studs">
+            <img src="public/images/edit/post-necklace.jpg" alt="Occasion necklace set" />
+            <h3>Heart Drop Set</h3>
+            <p class="price">Price on request</p>
+          </a>
+          <div class="card-actions">
+            <button type="button" data-add="temple-studs">Add to cart</button>
+            <a href="product.html?id=temple-studs">View details</a>
+          </div>
+        </article>
+        <article class="product-card" data-category="bridal">
+          <a class="product-link" href="product.html?id=bridal-edit">
+            <img src="public/images/edit/story-bridal-diamond.jpg" alt="Diamond and emerald bridal jewellery" />
+            <h3>Bridal Collection</h3>
+            <p class="price">Price on request</p>
+          </a>
+          <div class="card-actions">
+            <button type="button" data-add="bridal-edit">Add to cart</button>
+            <a href="product.html?id=bridal-edit">View details</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <img src="public/brand/wordmark-light.png" alt="Sparkle" />
+      <p>Ask for today’s making estimate on WhatsApp.</p>
+      <div class="footer-links">
+        <a href="rates.html">Today’s rates</a>
+        <a href="contact.html">Book an appointment</a>
+        <a href="https://wa.me/919840499741">WhatsApp</a>
+      </div>
+    </footer>
+    <a class="whatsapp-float" href="https://wa.me/919840499741"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 18.2 4 21V7.6A3.6 3.6 0 0 1 7.6 4h8.8A3.6 3.6 0 0 1 20 7.6v6.2A3.6 3.6 0 0 1 16.4 17.4H8.4L6.2 18.2Z"/><path d="M8.2 9.2h7.6"/><path d="M8.2 12.6h4.8"/></svg><span>Chat with us</span></a>
+    <script src="js/site.js?v=cinema19"></script>
+  </body>
+</html>
