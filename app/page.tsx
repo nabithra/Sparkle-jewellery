@@ -167,7 +167,7 @@ export default async function HomePage() {
               alt="Woman wearing diamond and emerald bridal jewellery with a red saree"
               width={900}
               height={1125}
-              sizes="(max-width: 980px) 100vw, 50vw"
+              sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 980px) calc(50vw - 40px), (max-width: 1296px) calc(50vw - 52px), 596px"
             />
             <div className="story-copy" data-reveal>
               <p className="eyebrow">The house of Sparkle</p>

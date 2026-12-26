@@ -1241,7 +1241,7 @@ input, select, textarea {
     grid-template-columns: repeat(2, 1fr);
   }
   .orb-row { grid-template-columns: repeat(3, 1fr); gap: 28px 18px; }
-  .film, .story-band, .story-grid, .contact-grid, .two-col { grid-template-columns: 1fr; }
+  .film, .story-grid, .contact-grid, .two-col { grid-template-columns: 1fr; }
   .film video, .film img, .film { min-height: 0; }
   .film video, .film img { height: 62vh; }
   .carousel { grid-template-columns: repeat(3, 1fr); }
@@ -1283,7 +1283,7 @@ input, select, textarea {
 
 @media (max-width: 640px) {
   .nav-drawer { width: 100%; padding: 24px 24px 36px; }
-  .orb-row, .product-grid, .rate-cards, .service-row, .offer-grid, .blog-grid {
+  .orb-row, .product-grid, .rate-cards, .service-row, .offer-grid, .blog-grid, .story-band {
     grid-template-columns: 1fr;
   }
   .header-row { width: calc(100% - 20px); gap: 8px; }
