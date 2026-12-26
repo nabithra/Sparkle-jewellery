@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Outfit, Playfair_Display } from "next/font/google";
 import { SiteShell } from "@/components/SiteShell";
-import { DEFAULT_DESCRIPTION } from "@/lib/seo";
+import { DEFAULT_DESCRIPTION, DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -39,6 +39,11 @@ export const metadata: Metadata = {
     siteName: "Sparkle Jewellery",
     locale: "en_IN",
     type: "website",
+    images: [DEFAULT_SHARE_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [DEFAULT_SHARE_IMAGE],
   },
 };
 
