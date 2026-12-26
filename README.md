@@ -4,9 +4,11 @@ A cinematic storefront for Sparkle Jewellery, using the studio wordmark and phot
 
 ## Run locally
 
+Use the pnpm version pinned in `package.json`.
+
 ```bash
-npm install
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
 Open [http://localhost:4173](http://localhost:4173).
@@ -14,8 +16,8 @@ Open [http://localhost:4173](http://localhost:4173).
 For a production build:
 
 ```bash
-npm run build
-npm start
+pnpm build
+pnpm start
 ```
 
 ## Environment
@@ -37,4 +39,4 @@ Today’s rates appear on product sample prices and on the Today’s Rates page.
 
 ## Deploy on Railway
 
-Railway can build with `npm run build` and start with `npm start`. The start script binds to `0.0.0.0` and `$PORT`.
+Use `pnpm build` and `pnpm start` on Railway. If the service has custom build or start commands, update them to match. The start script binds to `0.0.0.0` and `$PORT`.
