@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CinematicVideo } from "@/components/CinematicVideo";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
@@ -41,18 +42,12 @@ export default async function HomePage() {
       />
       <main>
         <section className="hero">
-          <div className="hero-media">
-            <video data-hero-video autoPlay muted loop playsInline poster="/images/studio/hero-poster.jpg">
-              <source src="/video/hero-necklace.mp4" type="video/mp4" />
-            </video>
-            <Photo
-              src="/images/studio/hero-poster.jpg"
-              alt="Diamond necklace resting on deep green velvet"
-              fill
-              priority
-              sizes="100vw"
-            />
-          </div>
+          <CinematicVideo
+            className="hero-media"
+            src="/video/hero-necklace.mp4"
+            poster="/images/studio/hero-poster.jpg"
+            label="necklace"
+          />
           <div className="hero-copy">
             <p className="eyebrow">Sparkle Diamond Jewellery</p>
             <h1>A quiet brilliance</h1>
@@ -124,9 +119,12 @@ export default async function HomePage() {
         </section>
 
         <section className="film">
-          <video autoPlay muted loop playsInline preload="none" poster="/images/edit/post-pendant.jpg">
-            <source src="/video/film-pendant.mp4" type="video/mp4" />
-          </video>
+          <CinematicVideo
+            className="film-media"
+            src="/video/film-pendant.mp4"
+            poster="/images/edit/post-pendant.jpg"
+            label="antique gold pendant"
+          />
           <div className="film-copy" data-reveal>
             <p className="eyebrow">Antique gold</p>
             <h2>Craft that holds the light</h2>

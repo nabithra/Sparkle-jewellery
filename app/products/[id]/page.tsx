@@ -56,13 +56,7 @@ export default async function ProductPage({ params }: Props) {
             image: `${siteUrl()}${product.image}`,
             brand: { "@type": "Brand", name: "Sparkle Jewellery" },
             material: `${product.purity}Kt ${product.metalType}`,
-            offers: {
-              "@type": "Offer",
-              priceCurrency: "INR",
-              price: quote?.total ?? undefined,
-              availability: "https://schema.org/PreOrder",
-              url: `${siteUrl()}${productHref(product.id)}`,
-            },
+            url: `${siteUrl()}${productHref(product.id)}`,
           },
           {
             "@context": "https://schema.org",

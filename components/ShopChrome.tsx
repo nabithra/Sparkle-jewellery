@@ -1,19 +1,22 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { productHref, searchProducts } from "@/lib/products";
 import { bagProducts, sendBagOnWhatsApp, useShop } from "./ShopProvider";
 
 export function ShopChrome() {
   const { bagIds, bagOpen, searchOpen, closeAll, removeFromBag } = useShop();
   const [query, setQuery] = useState("");
+  const searchInput = useRef<HTMLInputElement>(null);
   const overlayOpen = bagOpen || searchOpen;
-  const matches = searchProducts(query);
+  const matches = searchOpen ? searchProducts(query) : [];
   const items = bagProducts(bagIds);
 
   useEffect(() => {
-    if (!searchOpen) setQuery("");
+    if (searchOpen) searchInput.current?.focus();
+    else setQuery("");
   }, [searchOpen]);
 
   useEffect(() => {
@@ -35,17 +38,17 @@ export function ShopChrome() {
           </button>
         </div>
         <input
+          ref={searchInput}
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Necklace, bangle, bridal..."
-          autoFocus={searchOpen}
         />
-        <div className="search-results">
+        {searchOpen && <div className="search-results">
           {matches.length ? (
             matches.map((item) => (
               <Link key={item.id} href={productHref(item.id)} onClick={closeAll}>
-                <img src={item.image} alt="" />
+                <Image src={item.image} alt="" width={64} height={64} />
                 <span>{item.name}</span>
                 <span>View</span>
               </Link>
@@ -53,7 +56,7 @@ export function ShopChrome() {
           ) : (
             <p className="empty">No pieces matched that search.</p>
           )}
-        </div>
+        </div>}
       </div>
       <aside className={`panel${bagOpen ? " open" : ""}`}>
         <div className="panel-head">
@@ -68,7 +71,7 @@ export function ShopChrome() {
           ) : (
             items.map((item) => (
               <div className="bag-item" key={item.id}>
-                <img src={item.image} alt="" />
+                <Image src={item.image} alt="" width={64} height={64} />
                 <div>
                   <strong>{item.name}</strong>
                   <div className="note">{item.blurb}</div>

@@ -315,7 +315,7 @@ button { cursor: pointer; }
   background: #0d1814;
   color: #f7f1e6;
 }
-.hero-media, .hero-media video, .hero-media img {
+.hero-media, .hero-media video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -324,7 +324,19 @@ button { cursor: pointer; }
   object-position: center 58%;
 }
 .hero-media video { transform: scale(1.04); }
-.hero-media img { display: none; }
+.video-toggle {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 3;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  background: var(--forest-deep);
+  color: var(--cream);
+  font-size: 13px;
+}
+.video-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .hero::after {
   content: "";
   position: absolute;
@@ -528,21 +540,26 @@ button { cursor: pointer; }
 .film {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
-  min-height: 720px;
+  min-height: clamp(360px, 72svh, 620px);
   background: var(--forest-deep);
   color: #f6f1e8;
 }
-.film video, .film img {
+.film-media {
+  position: relative;
+  min-width: 0;
+}
+.film-media video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  min-height: 720px;
+  object-fit: contain;
 }
 .film-copy {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 72px 8vw;
+  padding: clamp(24px, 5svh, 56px) clamp(24px, 6vw, 96px);
 }
 .film-copy h2 {
   margin: 0;
@@ -1242,8 +1259,8 @@ input, select, textarea {
   }
   .orb-row { grid-template-columns: repeat(3, 1fr); gap: 28px 18px; }
   .film, .story-grid, .contact-grid, .two-col { grid-template-columns: 1fr; }
-  .film video, .film img, .film { min-height: 0; }
-  .film video, .film img { height: 62vh; }
+  .film { min-height: 0; }
+  .film-media { height: clamp(240px, 44svh, 440px); }
   .carousel { grid-template-columns: repeat(3, 1fr); }
   .hero { height: 82svh; }
   .hero-copy { padding-bottom: 96px; }
@@ -1404,8 +1421,6 @@ input, select, textarea {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .hero-media video { display: none; }
-  .hero-media img { display: block; }
   .nav-backdrop,
   .nav-drawer,
   .nav-shell .nav a,

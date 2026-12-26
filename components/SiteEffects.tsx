@@ -36,16 +36,6 @@ export function SiteEffects() {
       reveals.forEach((node) => node.classList.add("is-in"));
     }
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.querySelectorAll("video").forEach((video) => {
-      if (reduceMotion) {
-        video.pause();
-        video.removeAttribute("autoplay");
-      } else {
-        video.play().catch(() => {});
-      }
-    });
-
     return () => {
       window.removeEventListener("scroll", syncHeader);
       observer?.disconnect();
