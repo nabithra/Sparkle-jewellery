@@ -326,17 +326,35 @@ button { cursor: pointer; }
 .hero-media video { transform: scale(1.04); }
 .video-toggle {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
+  left: 4px;
+  bottom: 4px;
   z-index: 3;
-  min-height: 44px;
-  padding: 0 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  transition: opacity 160ms ease;
+}
+.video-toggle[data-idle]:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+.video-toggle-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
   border: 1px solid currentColor;
   background: var(--forest-deep);
-  color: var(--cream);
-  font-size: 13px;
 }
-.video-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.video-toggle:focus-visible .video-toggle-icon { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .video-toggle { transition: none; }
+}
 .hero::after {
   content: "";
   position: absolute;
