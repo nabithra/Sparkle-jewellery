@@ -2,17 +2,24 @@
   "city": "Chennai",
   "source": "GoodReturns Chennai retail rates",
   "sourceUrl": "https://www.goodreturns.in/gold-rates/chennai.html",
-  "updatedAt": "2026-12-25T05:24:29.786Z",
-  "rateDate": "25 December 2026",
-  "istDate": "2026-12-25",
+  "updatedAt": "2026-12-26T04:13:23.682Z",
+  "rateDate": "26 December 2026",
+  "istDate": "2026-12-26",
   "unitNote": "Indicative metal rates, exclusive of GST and making charges.",
   "gold": {
     "k24": 12726,
     "k22": 11665,
     "k18": 9545,
-    "k24Change": 28,
-    "k22Change": 25,
+    "k24Change": 0,
+    "k22Change": 0,
     "history": [
+      {
+        "date": "Dec 26, 2026",
+        "gold24": 12726,
+        "gold22": 11665,
+        "gold24Change": 0,
+        "gold22Change": 0
+      },
       {
         "date": "Dec 25, 2026",
         "gold24": 12726,
@@ -75,21 +82,19 @@
         "gold22": 11700,
         "gold24Change": -11,
         "gold22Change": -10
-      },
-      {
-        "date": "Dec 16, 2026",
-        "gold24": 12775,
-        "gold22": 11710,
-        "gold24Change": -16,
-        "gold22Change": -15
       }
     ]
   },
   "silver": {
     "gram": 165,
     "kg": 165000,
-    "kgChange": 5000,
+    "kgChange": 0,
     "history": [
+      {
+        "date": "Dec 26, 2026",
+        "silverKg": 165000,
+        "silverKgChange": 0
+      },
       {
         "date": "Dec 25, 2026",
         "silverKg": 165000,
@@ -132,11 +137,6 @@
       },
       {
         "date": "Dec 17, 2026",
-        "silverKg": 165000,
-        "silverKgChange": 0
-      },
-      {
-        "date": "Dec 16, 2026",
         "silverKg": 165000,
         "silverKgChange": 0
       }

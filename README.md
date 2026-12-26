@@ -5,17 +5,36 @@ A cinematic storefront for Sparkle Jewellery, using the studio wordmark and phot
 ## Run locally
 
 ```bash
-npm start
+npm install
+npm run dev
 ```
 
 Open [http://localhost:4173](http://localhost:4173).
 
+For a production build:
+
+```bash
+npm run build
+npm start
+```
+
+## Environment
+
+Copy `.env.example` and set:
+
+- `NEXT_PUBLIC_SITE_URL` — canonical site URL used for metadata, sitemap, and robots
+- `NEXT_PUBLIC_CHAT_API_URL` — optional external chatbot endpoint. The chat UI posts `{ messages: [{ role, content }] }` and expects `{ reply }`, `{ message }`, or `{ content }`. If this is empty, the assistant uses a local placeholder reply and WhatsApp fallback.
+
 ## Daily gold and silver rates
 
-The server fetches Chennai gold and silver rates and refreshes them automatically:
+The app fetches Chennai gold and silver rates from GoodReturns, with an IBJA benchmark when available, and refreshes them automatically:
 
-- on startup
+- on the first request after startup
 - every 2 hours
-- whenever the cached rates are from an earlier day
+- whenever the cached rates are from an earlier IST day
 
-Today’s rates appear in the announcement bar and on the Today’s Rates page. Rates are indicative and exclude GST and making charges.
+Today’s rates appear on product sample prices and on the Today’s Rates page. Rates are indicative and exclude GST and making charges.
+
+## Deploy on Railway
+
+Railway can build with `npm run build` and start with `npm start`. The start script binds to `0.0.0.0` and `$PORT`.
