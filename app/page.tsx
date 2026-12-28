@@ -196,7 +196,7 @@ export default async function HomePage() {
           </article>
           <article>
             <h3>By appointment</h3>
-            <p>A quieter visit, confirmed on WhatsApp.</p>
+            <p>Private showroom visits or NRI video consultations, confirmed on WhatsApp.</p>
           </article>
         </section>
       </main>

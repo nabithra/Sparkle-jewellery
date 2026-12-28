@@ -40,7 +40,7 @@ export default function ContactPage() {
             <p>
               <strong>Visits</strong>
               <br />
-              By appointment, confirmed on WhatsApp.
+              Private showroom visits by appointment in Chennai, or private video consultations for NRI and outstation families, confirmed on WhatsApp.
             </p>
           </div>
         </section>

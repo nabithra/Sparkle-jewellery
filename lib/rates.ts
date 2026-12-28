@@ -41,7 +41,7 @@ function toChange(value: unknown) {
   return match ? toNumber(match[1]) : null;
 }
 
-async function fetchHtml(url: string) {
+async function fetchHtml(url: string, force = false) {
   const response = await fetch(url, {
     headers: {
       "User-Agent":
@@ -49,7 +49,7 @@ async function fetchHtml(url: string) {
       Accept: "text/html,application/xhtml+xml",
     },
     signal: AbortSignal.timeout(18000),
-    cache: "no-store",
+    ...(force ? { cache: "no-store" as const } : { next: { revalidate: 1800 } }),
   });
   if (!response.ok) {
     throw new Error(`Request failed for ${url}: ${response.status}`);
@@ -161,10 +161,10 @@ function parseSilver(html: string) {
   };
 }
 
-async function fetchIbja(): Promise<IbjaRates> {
+async function fetchIbja(force = false): Promise<IbjaRates> {
   const response = await fetch("https://api.dharun.dev/v1/bullion", {
     signal: AbortSignal.timeout(12000),
-    cache: "no-store",
+    ...(force ? { cache: "no-store" as const } : { next: { revalidate: 1800 } }),
   });
   if (!response.ok) throw new Error(`IBJA request failed: ${response.status}`);
   const payload = await response.json();
@@ -188,17 +188,17 @@ async function fetchIbja(): Promise<IbjaRates> {
   };
 }
 
-async function buildRates(): Promise<Rates> {
+async function buildRates(force = false): Promise<Rates> {
   const [goldHtml, silverHtml] = await Promise.all([
-    fetchHtml("https://www.goodreturns.in/gold-rates/chennai.html"),
-    fetchHtml("https://www.goodreturns.in/silver-rates/chennai.html"),
+    fetchHtml("https://www.goodreturns.in/gold-rates/chennai.html", force),
+    fetchHtml("https://www.goodreturns.in/silver-rates/chennai.html", force),
   ]);
   const gold = parseGold(goldHtml);
   const silver = parseSilver(silverHtml);
 
   let ibja: IbjaRates | null = null;
   try {
-    ibja = await fetchIbja();
+    ibja = await fetchIbja(force);
   } catch (error) {
     console.warn("IBJA fallback unavailable:", error instanceof Error ? error.message : error);
   }
@@ -259,7 +259,7 @@ export async function getRates(force = false): Promise<Rates> {
       return cached as Rates;
     }
     try {
-      const rates = await buildRates();
+      const rates = await buildRates(force);
       memoryCache = rates;
       await saveCache(rates);
       console.log(`Rates updated for ${rates.rateDate}: 22K ₹${rates.gold.k22}/g, silver ₹${rates.silver.gram}/g`);
