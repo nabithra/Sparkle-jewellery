@@ -31,7 +31,6 @@ export function ContactForm() {
         <option>Custom design</option>
         <option>Today’s rate</option>
         <option>Appointment</option>
-        <option>Live video call</option>
       </select>
       <label htmlFor="message">Message</label>
       <textarea id="message" name="message" rows={4} placeholder="Tell us the piece, occasion, or appointment time." />
