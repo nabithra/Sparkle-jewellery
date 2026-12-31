@@ -8,6 +8,8 @@ export function WhatsAppFloat() {
     <a
       className="whatsapp-float"
       href={WHATSAPP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
       onClick={() => trackMetaEvent("Contact", { source: "whatsapp_float" })}
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

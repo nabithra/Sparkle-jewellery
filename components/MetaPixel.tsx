@@ -21,8 +21,9 @@ export function MetaPixel() {
   if (!META_PIXEL_ID) return null;
 
   return (
-    <Script id="meta-pixel" strategy="afterInteractive">
-      {`
+    <>
+      <Script id="meta-pixel" strategy="afterInteractive">
+        {`
         !function(f,b,e,v,n,t,s)
         {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
         n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -34,6 +35,16 @@ export function MetaPixel() {
         fbq('init', ${JSON.stringify(META_PIXEL_ID)});
         fbq('track', 'PageView');
       `}
-    </Script>
+      </Script>
+      <noscript>
+        <img
+          height="1"
+          width="1"
+          style={{ display: "none" }}
+          src={`https://www.facebook.com/tr?id=${encodeURIComponent(META_PIXEL_ID)}&ev=PageView&noscript=1`}
+          alt=""
+        />
+      </noscript>
+    </>
   );
 }
