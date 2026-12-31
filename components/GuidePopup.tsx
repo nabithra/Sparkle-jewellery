@@ -6,6 +6,7 @@ import { whatsappHref } from "@/lib/site";
 
 const DISMISSED_KEY = "sparkle-guide-dismissed";
 const SUBMITTED_KEY = "sparkle-guide-submitted";
+const GUIDE_POPUP_DELAY_MS = 5000;
 const GUIDE_URL = process.env.NEXT_PUBLIC_GUIDE_URL?.trim() || "";
 const WHATSAPP_MESSAGE = "Hi, I downloaded the Diamond Buying Guide and would like to know more.";
 
@@ -28,7 +29,7 @@ function writeFlag(key: string) {
 export function GuidePopup() {
   const titleId = useId();
   const nameId = useId();
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -44,7 +45,7 @@ export function GuidePopup() {
 
     if (readFlag(DISMISSED_KEY) || readFlag(SUBMITTED_KEY)) return;
 
-    const timer = window.setTimeout(() => setOpen(true), 5000);
+    const timer = window.setTimeout(() => setOpen(true), GUIDE_POPUP_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -53,7 +54,7 @@ export function GuidePopup() {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
+    dialogRef.current?.focus();
 
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") dismiss();
@@ -113,14 +114,15 @@ export function GuidePopup() {
   return (
     <div className="guide-overlay" onClick={dismiss}>
       <div
+        ref={dialogRef}
         className="guide-modal"
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
+        tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
       >
         <button
-          ref={closeRef}
           className="guide-close"
           type="button"
           onClick={dismiss}
@@ -155,15 +157,25 @@ export function GuidePopup() {
               <li>Avoid the common buying mistakes that raise cost without improving the piece.</li>
               <li>Private guidance if you want a custom Sparkle design.</li>
             </ul>
-            <form className="contact-form" onSubmit={onSubmit}>
-              <label htmlFor={nameId}>Name</label>
-              <input id={nameId} name="name" autoComplete="name" required />
-              <label htmlFor={`${nameId}-phone`}>Phone</label>
-              <input id={`${nameId}-phone`} name="phone" type="tel" autoComplete="tel" required />
-              <label htmlFor={`${nameId}-email`}>Email</label>
-              <input id={`${nameId}-email`} name="email" type="email" autoComplete="email" required />
-              <label htmlFor={`${nameId}-city`}>City</label>
-              <input id={`${nameId}-city`} name="city" autoComplete="address-level2" required />
+            <form className="contact-form guide-form" onSubmit={onSubmit}>
+              <div className="guide-fields">
+                <div className="guide-field">
+                  <label htmlFor={nameId}>Name</label>
+                  <input id={nameId} name="name" autoComplete="name" required />
+                </div>
+                <div className="guide-field">
+                  <label htmlFor={`${nameId}-phone`}>Phone</label>
+                  <input id={`${nameId}-phone`} name="phone" type="tel" autoComplete="tel" required />
+                </div>
+                <div className="guide-field">
+                  <label htmlFor={`${nameId}-email`}>Email</label>
+                  <input id={`${nameId}-email`} name="email" type="email" autoComplete="email" required />
+                </div>
+                <div className="guide-field">
+                  <label htmlFor={`${nameId}-city`}>City</label>
+                  <input id={`${nameId}-city`} name="city" autoComplete="address-level2" required />
+                </div>
+              </div>
               {error ? <p className="guide-error">{error}</p> : null}
               <button className="btn btn-dark" type="submit" disabled={loading}>
                 {loading ? "Sending…" : "Get Free Guide"}
