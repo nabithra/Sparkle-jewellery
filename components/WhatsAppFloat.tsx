@@ -1,13 +1,15 @@
 "use client";
 
 import { trackMetaEvent } from "@/lib/meta-pixel";
-import { WHATSAPP_URL } from "@/lib/site";
+import { whatsappHref } from "@/lib/site";
+
+const WHATSAPP_MESSAGE = "Hi, I'd like to know more about your diamonds.";
 
 export function WhatsAppFloat() {
   return (
     <a
       className="whatsapp-float"
-      href={WHATSAPP_URL}
+      href={whatsappHref(WHATSAPP_MESSAGE)}
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackMetaEvent("Contact", { source: "whatsapp_float" })}
