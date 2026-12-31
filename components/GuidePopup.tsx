@@ -67,6 +67,12 @@ export function GuidePopup() {
     };
   }, [open]);
 
+  function openGuide() {
+    setSubmitted(readFlag(SUBMITTED_KEY));
+    setError("");
+    setOpen(true);
+  }
+
   function dismiss() {
     writeFlag(DISMISSED_KEY);
     setOpen(false);
@@ -109,7 +115,24 @@ export function GuidePopup() {
     }
   }
 
-  if (!open) return null;
+  if (!open) {
+    return (
+      <button
+        className="guide-float"
+        type="button"
+        onClick={openGuide}
+        aria-label="Open free diamond buying guide"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z" />
+          <path d="M4 5.5v16" />
+          <path d="M8.5 8h7" />
+          <path d="M8.5 12h5" />
+        </svg>
+        <span>Free Guide</span>
+      </button>
+    );
+  }
 
   return (
     <div className="guide-overlay" onClick={dismiss}>
