@@ -17,7 +17,7 @@ export function WhatsAppFloat() {
         <path d="M8.2 9.2h7.6" />
         <path d="M8.2 12.6h4.8" />
       </svg>
-      <span>Chat with us</span>
+      <span>Enquire on WhatsApp</span>
     </a>
   );
 }
