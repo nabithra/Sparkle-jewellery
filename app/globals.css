@@ -1436,6 +1436,118 @@ input, select, textarea {
   .whatsapp-float { right: 12px; padding: 10px 12px; }
 }
 
+.guide-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 14, 12, 0.58);
+}
+.guide-modal {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 28px 28px 24px;
+}
+.guide-modal:focus { outline: none; }
+.guide-modal .eyebrow { margin-bottom: 8px; }
+.guide-modal h2 {
+  margin: 0 28px 12px 0;
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.05;
+}
+.guide-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--forest);
+  font-size: 26px;
+  line-height: 1;
+}
+.guide-close:focus-visible,
+.guide-modal .btn:focus-visible,
+.guide-whatsapp:focus-visible {
+  outline: 1px solid #b08d57;
+  outline-offset: 4px;
+}
+.guide-points {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  color: #4d453d;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.guide-points li {
+  position: relative;
+  padding-left: 14px;
+}
+.guide-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 1px;
+  background: var(--gold);
+}
+.guide-points li + li { margin-top: 6px; }
+.guide-form { gap: 14px; }
+.guide-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+}
+.guide-field { display: grid; gap: 6px; }
+.guide-modal input {
+  padding: 11px 12px;
+  font-size: 16px;
+}
+.guide-modal .btn {
+  width: 100%;
+  min-height: 50px;
+}
+.guide-error { margin: 0; color: var(--down); font-size: 15px; }
+.guide-thanks {
+  display: grid;
+  gap: 16px;
+}
+.guide-thanks p {
+  margin: 0;
+  color: #4d453d;
+  font-size: 17px;
+}
+.guide-whatsapp {
+  justify-self: start;
+  color: var(--forest);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .guide-overlay { padding: 12px; }
+  .guide-modal {
+    max-height: calc(100vh - 24px);
+    padding: 24px 18px 18px;
+  }
+  .guide-modal h2 { font-size: 30px; }
+  .guide-fields { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   [data-reveal] { opacity: 1; transform: none; transition: none; }

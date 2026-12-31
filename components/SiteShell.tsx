@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { ChatLauncher } from "./chat/ChatLauncher";
+import { GuidePopup } from "./GuidePopup";
 import { Header } from "./Header";
 import { ShopChrome } from "./ShopChrome";
 import { ShopProvider } from "./ShopProvider";
@@ -23,6 +24,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <ShopChrome />
         <WhatsAppFloat />
         <ChatLauncher />
+        <GuidePopup />
       </div>
     </ShopProvider>
   );
