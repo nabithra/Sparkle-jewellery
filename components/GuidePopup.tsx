@@ -7,7 +7,7 @@ import { whatsappHref } from "@/lib/site";
 const DISMISSED_KEY = "sparkle-guide-dismissed";
 const SUBMITTED_KEY = "sparkle-guide-submitted";
 const GUIDE_POPUP_DELAY_MS = 3000;
-const GUIDE_URL = process.env.NEXT_PUBLIC_GUIDE_URL?.trim() || "";
+const GUIDE_URL = process.env.NEXT_PUBLIC_GUIDE_URL?.trim() || "/sparkle-diamond-buying-guide.pdf";
 const WHATSAPP_MESSAGE = "Hi, I downloaded the Diamond Buying Guide and would like to know more.";
 
 function readFlag(key: string) {
