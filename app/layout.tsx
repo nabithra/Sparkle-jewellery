@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Outfit, Playfair_Display } from "next/font/google";
+import { MetaPixel } from "@/components/MetaPixel";
 import { SiteShell } from "@/components/SiteShell";
 import { DEFAULT_DESCRIPTION, DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${cormorant.variable} ${outfit.variable} ${playfair.variable}`}>
       <body>
         <SiteShell>{children}</SiteShell>
+        <MetaPixel />
       </body>
     </html>
   );
